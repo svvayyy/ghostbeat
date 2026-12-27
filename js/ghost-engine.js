@@ -1,7 +1,6 @@
 /* Ghost Beat: shared ghost bar test engine.
    UI-agnostic. It plays the audible bar(s) with Web Audio, collects taps during
-   the silent bar(s), and grades them. Each landing page variant renders its own
-   UI by listening to events:
+   the silent bar(s), and grades them. The page draws its own UI by listening to events:
 
      var game = new GhostEngine({ bpm: 100, onBars: 1, offBars: 1 });
      game.on('phase',  function (e) {});  // e.phase: 'listen' | 'ghost' | 'done' | 'idle'
@@ -53,7 +52,7 @@
         return performance.now() - ctx.currentTime * 1000 + latency;
     }
 
-    function click(ctx, when, accent) {
+    function click(ctx, when, accent, out) {
         var osc = ctx.createOscillator();
         var gain = ctx.createGain();
         osc.type = 'triangle';
@@ -61,7 +60,7 @@
         gain.gain.setValueAtTime(0.0001, when);
         gain.gain.exponentialRampToValueAtTime(accent ? 0.55 : 0.38, when + 0.002);
         gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.07);
-        osc.connect(gain).connect(ctx.destination);
+        osc.connect(gain).connect(out || ctx.destination);
         osc.start(when);
         osc.stop(when + 0.09);
     }
@@ -86,6 +85,7 @@
     GhostEngine.instances = [];
     GhostEngine.RATINGS = RATINGS;
     GhostEngine.VERDICTS = VERDICTS;
+    GhostEngine.click = click;
 
     var proto = GhostEngine.prototype;
 
@@ -147,12 +147,14 @@
         var total = (this.onBars + this.offBars) * bpb;
         var startAt = ctx.currentTime + 0.4;
         var offset = clockOffset(ctx);
+        this.out = ctx.createGain();
+        this.out.connect(ctx.destination);
 
         this.times = [];
         this.ghostStart = audible;
         for (var i = 0; i < total; i++) {
             var tCtx = startAt + (i * iv) / 1000;
-            if (i < audible) click(ctx, tCtx, i % bpb === 0);
+            if (i < audible) click(ctx, tCtx, i % bpb === 0, this.out);
             this.times.push(tCtx * 1000 + offset);
         }
 
@@ -265,6 +267,7 @@
         this.timers = [];
         if (!this.running) return;
         this.running = false;
+        if (this.out) this.out.disconnect();
         this.setPhase('idle');
     };
 

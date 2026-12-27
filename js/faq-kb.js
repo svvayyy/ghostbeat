@@ -12,12 +12,12 @@
    this repo. */
 
 const FAQ = { label: 'FAQ', href: '#faq' };
-const FEATURES = { label: 'Features', href: '#features' };
-const INSIDE = { label: 'Inside Ghost Beat 3', href: '#inside' };
-const SPECS = { label: 'Specs', href: '#specs' };
-const HOME = { label: 'Overview', href: '#top' };
+const FEATURES = { label: 'See the app', href: '#app' };
+const INSIDE = { label: 'See the app', href: '#app' };
+const SPECS = { label: 'What’s included', href: '#price' };
+const HOME = { label: 'Hear the patterns', href: '#patterns' };
 const TEST = { label: 'Ghost bar test', href: '#test' };
-const privacy = (label, id) => ({ label: 'Privacy policy · ' + label, href: 'privacy.html#' + id });
+const privacy = (label, id) => ({ label: 'Privacy policy: ' + label, href: 'privacy.html#' + id });
 
 export default [
     /* ---------- the product ---------- */
@@ -56,7 +56,7 @@ export default [
     {
         id: 'ghost-bar',
         q: ["What's a ghost bar?", "How do ghost bars work?", "Can I choose how many bars are silent?", "What does on bars and off bars mean?", "How many silent bars can I set?", "What is the default ghost pattern?", "Can I set my own on and off pattern?", "Can the click drop out for a bar?"],
-        a: 'A ghost bar is a bar where the click goes silent, so you hold the tempo yourself. Set 1 to 16 ON bars and 0 to 16 OFF bars; the default is 2 on and 1 off.',
+        a: 'A ghost bar is a bar where the click goes silent, so you hold the tempo yourself. Set 1 to 16 ON bars and 0 to 16 OFF bars. The default is 2 on and 1 off.',
         src: FAQ
     },
     {
@@ -92,7 +92,7 @@ export default [
     {
         id: 'challenges',
         q: ['What are daily challenges?', 'Is there a challenge every day?', "How do I start today's challenge?", 'What kind of challenges are there?', 'What happens when I finish a challenge?'],
-        a: "Every day there's a new challenge on Home: hold a tempo for a set time, hit an accuracy target, or survive a ghost bar pattern like 1 on / 2 off for 90 seconds. Tap it to load it on the Player; you'll see Challenge complete when you make it.",
+        a: "Every day there's a new challenge on Home: hold a tempo for a set time, hit an accuracy target, or survive a ghost bar pattern like 1 on / 2 off for 90 seconds. Tap it to load it on the Player. You'll see Challenge complete when you make it.",
         src: FEATURES
     },
 
@@ -130,7 +130,7 @@ export default [
     {
         id: 'drumming-graded',
         q: ["Does it grade my actual drumming?", "Does it score my playing on the kit?", "Can it tell if my drumming is in time?", "Does practice detection check my timing?", "Does it grade my drum hits?", "Can it grade me through the microphone?"],
-        a: "No. Tap Accuracy grades taps on the on-screen Tap button. Practice detection only estimates how long you played; it doesn't judge your timing.",
+        a: "No. Tap Accuracy grades taps on the on-screen Tap button. Practice detection only estimates how long you played. It doesn't judge your timing.",
         src: FEATURES
     },
 
@@ -138,7 +138,7 @@ export default [
     {
         id: 'tempo-range',
         q: ['What tempo range does it support?', 'How fast can it go?', 'What is the slowest BPM?', 'Can it go up to 300 BPM?', 'How do I set the tempo?', "What's the fastest tempo?", "What's the maximum BPM?"],
-        a: 'Ghost Beat runs from 20 to 300 BPM. Turn the jog wheel, use the plus and minus buttons, or tap the tempo in; on Mac you can also scroll over the dial.',
+        a: 'Ghost Beat runs from 20 to 300 BPM. Turn the jog wheel, use the plus and minus buttons, or tap the tempo in. On Mac you can also scroll over the dial.',
         src: SPECS
     },
     {
@@ -168,7 +168,7 @@ export default [
     {
         id: 'accents',
         q: ['Can I set accents?', 'How do I change which beats are accented?', 'Can I turn off the accent on beat one?', 'What are the default accents?', 'Can I accent beat 4?'],
-        a: 'Tap the numbered counts on the Player to accent or unaccent any of them. Defaults follow the meter: beat 1 in 2/4, 3/4, and 4/4; 1 and 4 in 5/4 and 6/8; 1, 3, and 5 in 7/8; and each group of three in 9/8 and 12/8.',
+        a: 'Tap the numbered counts on the Player to accent or unaccent any of them. Defaults follow the meter: beat 1 in 2/4, 3/4, and 4/4, beats 1 and 4 in 5/4 and 6/8, beats 1, 3, and 5 in 7/8, and each group of three in 9/8 and 12/8.',
         src: INSIDE
     },
     {
@@ -182,7 +182,7 @@ export default [
     {
         id: 'voice',
         q: ['Can it count out loud?', 'Is there a voice count?', 'Can I change the counting voice?', 'Does the voice say the subdivisions?', 'What voices are there?', 'What language is the counting voice?'],
-        a: 'Yes. Turn on Counting voice to hear the counts, with subdivisions like "one and," "one e and a," or "one trip let." Choose a Natural, Low, or Bright voice; the words are in English.',
+        a: 'Yes. Turn on Counting voice to hear the counts, with subdivisions like "one and," "one e and a," or "one trip let." Choose a Natural, Low, or Bright voice. The words are in English.',
         src: INSIDE
     },
     {
@@ -200,7 +200,7 @@ export default [
     {
         id: 'click-volume',
         q: ['Can I make the click louder?', 'The click is too quiet', 'How loud can the click go?', 'Is there a volume boost?', "I can't hear the click over my drums", 'Can the click be louder than 100%?', 'How do I turn up the metronome?'],
-        a: 'Yes. Click volume goes from 20% to 200%; anything above 100% boosts the click for loud rooms.',
+        a: 'Yes. Click volume goes from 20% to 200%. Anything above 100% boosts the click for loud rooms.',
         src: INSIDE
     },
     {
@@ -244,7 +244,7 @@ export default [
     {
         id: 'hands-free',
         q: ['Can I start it without touching my phone?', 'Can it start when I start playing?', 'What is Start on Sound?', 'Is there a hands-free mode?', 'How do I turn on Start on Sound?', 'How does press and hold Start work?'],
-        a: 'Turn on Start on Sound in Settings → Hands-free. Then press and hold Start until the ring fills and let go; Ghost Beat listens and starts the click after a few hits. A quick tap still starts right away, and the Practice menu has Listen for sound too.',
+        a: 'Turn on Start on Sound in Settings → Hands-free. Then press and hold Start until the ring fills and let go. Ghost Beat listens and starts the click after a few hits. A quick tap still starts right away, and the Practice menu has Listen for sound too.',
         src: FEATURES
     },
     {
@@ -288,13 +288,13 @@ export default [
     {
         id: 'detection-background',
         q: ['Does it listen in the background?', 'Does it track practice when the app is closed?', 'Does detection work on Mac when I use another app?', 'When does listening pause?', 'Will it count practice if I close the app?', 'Does it need to stay open to track practice?'],
-        a: "On iPhone and iPad, listening only runs while Ghost Beat is open and pauses outside the app. On Mac it continues while a Ghost Beat window is open, even if you're in another app; hide or close it to pause.",
+        a: "On iPhone and iPad, listening only runs while Ghost Beat is open and pauses outside the app. On Mac it continues while a Ghost Beat window is open, even if you're in another app. Hide or close it to pause.",
         src: privacy('Microphone and connected instruments', 'microphone')
     },
     {
         id: 'input-sources',
         q: ['Can I use an audio interface?', 'Can I connect my drum kit?', 'Can I plug in my e-kit?', 'What inputs can Ghost Beat listen to?', 'Can I use a USB microphone?', 'How do I choose the input?'],
-        a: 'Choose an input source in Settings → Hands-free. iPhone and iPad can use the built-in microphone, a connected audio input, or a MIDI drum module; Mac uses the input selected in System Settings → Sound, including an audio interface, or a MIDI source.',
+        a: 'Choose an input source in Settings → Hands-free. iPhone and iPad can use the built-in microphone, a connected audio input, or a MIDI drum module. Mac uses the input selected in System Settings → Sound, including an audio interface, or a MIDI source.',
         src: FEATURES
     },
     {
@@ -326,7 +326,7 @@ export default [
     {
         id: 'what-counts',
         q: ['What counts toward my daily goal?', 'Does routine time count?', 'Does detected drumming count toward my goal?', 'Do pauses count as practice?', 'What fills my practice ring?', 'Does playing without the click count toward my goal?', 'What gets counted as practice?', 'Which sessions count as practice time?'],
-        a: "Click sessions, routines, and detected drumming all fill your daily goal ring. Time counts once a session passes 10 seconds, including those first 10; pauses and interruptions don't count.",
+        a: "Click sessions, routines, and detected drumming all fill your daily goal ring. Time counts once a session passes 10 seconds, including those first 10. Pauses and interruptions don't count.",
         src: FEATURES
     },
     {
@@ -362,13 +362,13 @@ export default [
     {
         id: 'stats',
         q: ['Does it track my progress?', 'Can I see practice statistics?', 'What stats does it show?', 'Can I see my timing stats over time?', 'Where are my timing insights?'],
-        a: 'Yes. Stats show your practice time, average session, streaks, and timing insights like average and best accuracy, best grade, and consistency. Free shows the last 7 days; Pro adds 30 days and all time.',
+        a: 'Yes. Stats show your practice time, average session, streaks, and timing insights like average and best accuracy, best grade, and consistency. Free shows the last 7 days. Pro adds 30 days and all time.',
         src: FEATURES
     },
     {
         id: 'stats-pro',
         q: ['Why are 30-day stats locked?', 'Can I see all-time stats?', 'How far back does my history go for free?', 'Why can I only see 7 days of stats?', 'Is my older practice history deleted on the free version?', 'What stats need Pro?'],
-        a: 'Free stats cover the last 7 days. The 30 Days and All Time views are part of Pro; your older sessions are still kept.',
+        a: 'Free stats cover the last 7 days. The 30 Days and All Time views are part of Pro. Your older sessions are still kept.',
         src: FEATURES
     },
     {
@@ -394,7 +394,7 @@ export default [
     {
         id: 'ladder-finish',
         q: ['What happens when the ladder reaches the target?', 'Can the ladder come back down?', 'Can the tempo ladder repeat?', 'Can the ladder stop at the end?', 'Why did my ladder turn off?'],
-        a: 'At the target, choose Stay, Stop, or Come back down, and turn on Repeat ladder to keep climbing and returning. Editing the BPM by hand turns the ladder off; save a preset to keep the setup.',
+        a: 'At the target, choose Stay, Stop, or Come back down, and turn on Repeat ladder to keep climbing and returning. Editing the BPM by hand turns the ladder off. Save a preset to keep the setup.',
         src: FEATURES
     },
 
@@ -438,7 +438,7 @@ export default [
     {
         id: 'presets',
         q: ['What are presets?', 'Can I save my settings?', 'How do I save a setup?', 'How many presets can I save?', 'Do presets save the tempo ladder?'],
-        a: 'Presets save your whole Player setup, including tempo, rhythm, ghost pattern, sound, and tempo ladder, so you can load it again from the Presets button. Free includes 3 presets; Pro is unlimited.',
+        a: 'Presets save your whole Player setup, including tempo, rhythm, ghost pattern, sound, and tempo ladder, so you can load it again from the Presets button. Free includes 3 presets. Pro is unlimited.',
         src: FEATURES
     },
     {
